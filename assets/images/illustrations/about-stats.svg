@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
+  <defs>
+    <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8B865C"/>
+      <stop offset="1" stop-color="#0F1B36"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#abg)" rx="20"/>
+  <!-- Decorative blobs -->
+  <circle cx="420" cy="40" r="90" fill="#D87355" opacity="0.22"/>
+  <circle cx="40" cy="320" r="70" fill="#36856B" opacity="0.18"/>
+  <!-- Pattern overlay -->
+  <pattern id="dots" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse">
+    <circle cx="3" cy="3" r="1.4" fill="rgba(255,255,255,0.1)"/>
+  </pattern>
+  <rect width="480" height="360" fill="url(#dots)" rx="20"/>
+
+  <!-- Central stat grid -->
+  <g transform="translate(60, 60)">
+    <!-- Card 1 -->
+    <rect x="0" y="0" width="170" height="100" rx="12" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+    <rect x="16" y="16" width="60" height="8" rx="4" fill="rgba(255,255,255,0.5)"/>
+    <text x="16" y="64" font-family="Plus Jakarta Sans" font-size="36" font-weight="800" fill="#FFFFFF">1</text>
+    <text x="50" y="60" font-family="Plus Jakarta Sans" font-size="14" font-weight="600" fill="#FFFFFF">Platform</text>
+    <text x="50" y="76" font-family="Inter" font-size="11" fill="rgba(255,255,255,0.7)">Terpadu</text>
+
+    <!-- Card 2 -->
+    <rect x="190" y="0" width="170" height="100" rx="12" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+    <rect x="206" y="16" width="60" height="8" rx="4" fill="rgba(255,255,255,0.5)"/>
+    <text x="206" y="64" font-family="Plus Jakarta Sans" font-size="36" font-weight="800" fill="#D87355">17</text>
+    <text x="265" y="60" font-family="Plus Jakarta Sans" font-size="14" font-weight="600" fill="#FFFFFF">Subsektor</text>
+    <text x="265" y="76" font-family="Inter" font-size="11" fill="rgba(255,255,255,0.7)">Kreatif</text>
+
+    <!-- Card 3 -->
+    <rect x="0" y="120" width="170" height="100" rx="12" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+    <rect x="16" y="136" width="60" height="8" rx="4" fill="rgba(255,255,255,0.5)"/>
+    <text x="16" y="184" font-family="Plus Jakarta Sans" font-size="36" font-weight="800" fill="#FFFFFF">100%</text>
+    <text x="120" y="180" font-family="Plus Jakarta Sans" font-size="14" font-weight="600" fill="#FFFFFF">Akses</text>
+    <text x="120" y="196" font-family="Inter" font-size="11" fill="rgba(255,255,255,0.7)">Publik</text>
+
+    <!-- Card 4 -->
+    <rect x="190" y="120" width="170" height="100" rx="12" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+    <rect x="206" y="136" width="60" height="8" rx="4" fill="rgba(255,255,255,0.5)"/>
+    <text x="206" y="184" font-family="Plus Jakarta Sans" font-size="22" font-weight="800" fill="#D3BBA3">Digital</text>
+    <text x="206" y="204" font-family="Inter" font-size="11" fill="rgba(255,255,255,0.7)">Sertifikat</text>
+    <!-- mini cert icon -->
+    <circle cx="320" cy="170" r="18" fill="#D87355"/>
+    <path d="M313 170 L318 175 L327 166" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

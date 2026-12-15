@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Onboarding profil kompetensi MAKARA — lengkapi profilmu untuk rekomendasi pelatihan personal.">
+  <title>Onboarding Profil — MAKARA Makassar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+</head>
+<body data-page="onboarding">
+  <div class="demo-notice">
+    <strong>Konsep Demonstrasi.</strong> Profil disimpan di localStorage. Tidak aman untuk produksi.
+  </div>
+
+  <div style="min-height: calc(100vh - 60px); background: var(--surface-2); padding: 32px 16px;">
+    <div style="max-width: 720px; margin: 0 auto;">
+      <div style="text-align:center;margin-bottom:24px;">
+        <a href="index.html" class="brand" style="justify-content:center;margin-bottom:12px;">
+          <div class="brand-mark">M</div>
+          <div class="brand-text">
+            <span class="brand-name">MAKARA</span>
+            <span class="brand-sub">Creative Learning Platform</span>
+          </div>
+        </a>
+        <span class="eyebrow">Onboarding Profil Kompetensi</span>
+        <h1 style="font-size:var(--fs-2xl);margin-top:8px;">Lengkapi Profil Kompetensimu</h1>
+        <p class="text-muted mt-3" style="max-width:520px;margin-left:auto;margin-right:auto;">Profil yang lengkap membantu sistem rekomendasi MAKARA menampilkan program pelatihan yang paling relevan dengan minat, level, dan tujuan profesional kamu.</p>
+      </div>
+
+      <div class="bento-card" data-onboarding-root></div>
+    </div>
+  </div>
+
+  <div class="toast-container" aria-live="polite"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Inline onboarding logic (multi-step wizard)
+    document.addEventListener('DOMContentLoaded', () => {
+      MAKARA_STORE.initialize();
+      if (!MAKARA_AUTH.requireAuth('login.html')) return;
+      const user = MAKARA_AUTH.getCurrentUser();
+      const cats = MAKARA_STORE.CATEGORIES;
+      const root = document.querySelector('[data-onboarding-root]');
+      let step = 1;
+      const totalSteps = 5;
+      const data = {
+        name: user.name,
+        email: user.email,
+        location: user.location || '',
+        occupation: '',
+        interests: user.interests || [],
+        existingSkills: [],
+        currentLevel: user.currentLevel || 'Pemula',
+        desiredSkills: user.desiredSkills || [],
+        goals: user.goals || '',
+      };
+
+      function render() {
+        const progress = Math.round((step / totalSteps) * 100);
+        root.innerHTML = `
+          <div style="margin-bottom: 20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="text-sm" style="font-family:var(--font-head);font-weight:600;">Langkah ${step} dari ${totalSteps}</span>
+              <span class="text-sm text-muted">${progress}%</span>
+            </div>
+            <div class="progress"><div class="progress-bar" style="width:${progress}%;"></div></div>
+          </div>
+          ${renderStep()}
+          <div style="display:flex;justify-content:space-between;gap:10px;margin-top:24px;padding-top:20px;border-top:1px solid var(--border-soft);">
+            <button class="btn btn-ghost" data-prev ${step === 1 ? 'disabled' : ''}>Sebelumnya</button>
+            <button class="btn btn-primary" data-next>${step === totalSteps ? 'Selesai' : 'Lanjut'}</button>
+          </div>`;
+        bindStep();
+        root.querySelector('[data-prev]').addEventListener('click', () => { if (step > 1) { step--; render(); } });
+        root.querySelector('[data-next]').addEventListener('click', () => {
+          if (!validateStep()) return;
+          if (step < totalSteps) { step++; render(); }
+          else finish();
+        });
+      }
+
+      function renderStep() {
+        if (step === 1) return `
+          <h3 style="font-size:var(--fs-md);margin-bottom:16px;">Informasi Dasar</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Nama Lengkap <span class="req">*</span></label>
+              <input class="form-control" name="name" value="${MAKARA_UTILS.escape(data.name)}" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input class="form-control" value="${MAKARA_UTILS.escape(data.email)}" disabled>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Domisili <span class="req">*</span></label>
+              <input class="form-control" name="location" value="${MAKARA_UTILS.escape(data.location)}" placeholder="cth: Jakarta, Indonesia" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Status Pekerjaan/Pendidikan <span class="req">*</span></label>
+              <select class="form-control" name="occupation">
+                <option value="">Pilih...</option>
+                ${['Mahasiswa','Pekerja Profesional','Pebisnis/UMKM','Freelancer/Kreator','Pencari Kerja','Lainnya'].map(o => `<option value="${o}" ${data.occupation === o ? 'selected' : ''}>${o}</option>`).join('')}
+              </select>
+            </div>
+          </div>`;
+        if (step === 2) return `
+          <h3 style="font-size:var(--fs-md);margin-bottom:8px;">Bidang Ekonomi Kreatif Diminati</h3>
+          <p class="text-sm text-muted mb-4">Pilih satu atau beberapa subsektor yang kamu minati. Ini menjadi dasar utama rekomendasi program.</p>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-height:380px;overflow:auto;padding:4px;">
+            ${cats.map(c => `
+              <label style="display:flex;gap:8px;align-items:center;padding:10px 12px;background:var(--surface-2);border-radius:var(--r-md);border:2px solid ${data.interests.includes(c.id) ? 'var(--accent-terracotta)' : 'transparent'};cursor:pointer;font-size:var(--fs-sm);">
+                <input type="checkbox" name="interests" value="${c.id}" ${data.interests.includes(c.id) ? 'checked' : ''} style="accent-color:var(--accent-terracotta);">
+                <span>${MAKARA_UTILS.escape(c.name)}</span>
+              </label>`).join('')}
+          </div>`;
+        if (step === 3) return `
+          <h3 style="font-size:var(--fs-md);margin-bottom:8px;">Keterampilan Saat Ini</h3>
+          <p class="text-sm text-muted mb-4">Sebutkan keterampilan yang sudah kamu miliki dan tingkat kemampuanmu saat ini.</p>
+          <div class="form-group">
+            <label class="form-label">Keterampilan yang Sudah Dimiliki (pisahkan koma)</label>
+            <input class="form-control" name="existingSkills" value="${MAKARA_UTILS.escape(data.existingSkills.join(', '))}" placeholder="cth: Adobe Photoshop, Sketching, Content Writing">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tingkat Kemampuan Saat Ini</label>
+            <select class="form-control" name="currentLevel">
+              <option value="Pemula" ${data.currentLevel === 'Pemula' ? 'selected' : ''}>Pemula — baru memulai</option>
+              <option value="Menengah" ${data.currentLevel === 'Menengah' ? 'selected' : ''}>Menengah — punya beberapa pengalaman</option>
+              <option value="Lanjutan" ${data.currentLevel === 'Lanjutan' ? 'selected' : ''}>Lanjutan — profesional aktif</option>
+            </select>
+          </div>`;
+        if (step === 4) return `
+          <h3 style="font-size:var(--fs-md);margin-bottom:8px;">Target Pengembangan</h3>
+          <p class="text-sm text-muted mb-4">Keterampilan apa yang ingin kamu kembangkan? Ini akan diprioritaskan dalam rekomendasi.</p>
+          <div class="form-group">
+            <label class="form-label">Keterampilan yang Ingin Dikembangkan (pisahkan koma)</label>
+            <input class="form-control" name="desiredSkills" value="${MAKARA_UTILS.escape(data.desiredSkills.join(', '))}" placeholder="cth: UI/UX Design, Branding, Storytelling">
+            <div class="form-hint">Saran populer: UI Design, Branding, Digital Marketing, Storytelling, Product Photography, Animation</div>
+          </div>`;
+        if (step === 5) return `
+          <h3 style="font-size:var(--fs-md);margin-bottom:8px;">Tujuan Mengikuti Pelatihan</h3>
+          <p class="text-sm text-muted mb-4">Apa tujuan profesional kamu? Ini membantu kami memberikan rekomendasi yang strategis.</p>
+          <div class="form-group">
+            <label class="form-label">Tujuan Profesional</label>
+            <textarea class="form-control" name="goals" rows="5" placeholder="cth: Saya ingin berpindah karier dari graphic designer menjadi product designer dalam 6 bulan.">${MAKARA_UTILS.escape(data.goals)}</textarea>
+          </div>
+          <div style="padding:14px 16px;background:rgba(54,133,107,0.08);border:1px solid rgba(54,133,107,0.24);border-radius:var(--r-md);font-size:var(--fs-sm);">
+            <strong>Langkah selanjutnya:</strong> Setelah profil disimpan, kamu akan diarahkan ke Skill Assessment untuk mengidentifikasi kesenjangan keterampilan dan mendapatkan saran jalur pembelajaran.
+          </div>`;
+        return '';
+      }
+
+      function bindStep() {
+        if (step === 1) {
+          root.querySelector('[name=name]').addEventListener('input', e => data.name = e.target.value);
+          root.querySelector('[name=location]').addEventListener('input', e => data.location = e.target.value);
+          root.querySelector('[name=occupation]').addEventListener('change', e => data.occupation = e.target.value);
+        } else if (step === 2) {
+          root.querySelectorAll('[name=interests]').forEach(cb => {
+            cb.addEventListener('change', () => {
+              if (cb.checked && !data.interests.includes(cb.value)) data.interests.push(cb.value);
+              else data.interests = data.interests.filter(v => v !== cb.value);
+              render();
+            });
+          });
+        } else if (step === 3) {
+          root.querySelector('[name=existingSkills]').addEventListener('input', e => {
+            data.existingSkills = e.target.value.split(',').map(s => s.trim()).filter(Boolean);
+          });
+          root.querySelector('[name=currentLevel]').addEventListener('change', e => data.currentLevel = e.target.value);
+        } else if (step === 4) {
+          root.querySelector('[name=desiredSkills]').addEventListener('input', e => {
+            data.desiredSkills = e.target.value.split(',').map(s => s.trim()).filter(Boolean);
+          });
+        } else if (step === 5) {
+          root.querySelector('[name=goals]').addEventListener('input', e => data.goals = e.target.value);
+        }
+      }
+
+      function validateStep() {
+        if (step === 1) {
+          if (!data.name.trim()) { MAKARA_UTILS.toast('Nama wajib diisi.', 'error'); return false; }
+          if (!data.location.trim()) { MAKARA_UTILS.toast('Domisili wajib diisi.', 'error'); return false; }
+          if (!data.occupation) { MAKARA_UTILS.toast('Pilih status pekerjaan/pendidikan.', 'error'); return false; }
+        } else if (step === 2) {
+          if (data.interests.length === 0) { MAKARA_UTILS.toast('Pilih minimal satu subsektor diminati.', 'error'); return false; }
+        }
+        return true;
+      }
+
+      function finish() {
+        const initials = (data.name.trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('') || 'KR').toUpperCase();
+        const res = MAKARA_AUTH.updateProfile(user.id, {
+          name: data.name.trim(),
+          location: data.location.trim(),
+          interests: data.interests,
+          existingSkills: data.existingSkills,
+          currentLevel: data.currentLevel,
+          desiredSkills: data.desiredSkills,
+          goals: data.goals.trim(),
+          avatarInitials: initials,
+        });
+        if (res.ok) {
+          MAKARA_UTILS.toast('Profil kompetensi disimpan!', 'success');
+          setTimeout(() => window.location.href = 'assessment.html', 800);
+        } else {
+          MAKARA_UTILS.toast(res.error || 'Gagal menyimpan profil.', 'error');
+        }
+      }
+
+      render();
+    });
+  </script>
+</body>
+</html>

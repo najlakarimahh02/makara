@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Panel administrasi MAKARA — kelola program pelatihan, acara, pengumuman, dan peserta.">
+  <title>Admin Panel — MAKARA Makassar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+</head>
+<body data-page="admin">
+  <div class="demo-notice">
+    <strong>Panel Admin Demonstrasi.</strong> Autentikasi berbasis localStorage. Tidak aman untuk produksi. Bukan layanan resmi Pemkot Makassar.
+  </div>
+
+  <!-- Login screen (shown when not authenticated) -->
+  <div data-admin-login></div>
+
+  <!-- Admin app (hidden until logged in) -->
+  <div class="admin-layout sidebar-closed" style="display:none;" data-admin-app>
+    <aside class="admin-sidebar" data-admin-sidebar></aside>
+    <div class="admin-main">
+      <div class="admin-topbar" data-admin-topbar></div>
+      <div class="admin-content">
+        <!-- Overview section -->
+        <section class="admin-section" data-section="overview"></section>
+        <!-- Programs section -->
+        <section class="admin-section hidden" data-section="programs"></section>
+        <!-- Events section -->
+        <section class="admin-section hidden" data-section="events"></section>
+        <!-- Mentors section -->
+        <section class="admin-section hidden" data-section="mentors"></section>
+        <!-- Announcements section -->
+        <section class="admin-section hidden" data-section="announcements"></section>
+        <!-- Participants section -->
+        <section class="admin-section hidden" data-section="participants"></section>
+        <!-- Certificates section -->
+        <section class="admin-section hidden" data-section="certificates"></section>
+        <!-- Settings section -->
+        <section class="admin-section hidden" data-section="settings"></section>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-backdrop"></div>
+  <div class="toast-container" aria-live="polite"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/training.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      MAKARA_STORE.initialize();
+      if (MAKARA_AUTH.isLoggedIn() && MAKARA_AUTH.isAdmin()) {
+        const app = document.querySelector('[data-admin-app]');
+        if (app) app.style.display = '';
+      }
+      MAKARA_ADMIN.boot();
+    });
+  </script>
+</body>
+</html>

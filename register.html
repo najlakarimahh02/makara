@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daftar akun MAKARA Makassar untuk mulai mengakses pelatihan ekonomi kreatif Sulawesi Selatan.">
+  <title>Daftar Akun — MAKARA Makassar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+</head>
+<body data-page="register">
+  <div class="auth-page">
+    <aside class="auth-aside">
+      <div>
+        <a href="index.html" class="brand" style="margin-bottom: 40px;">
+          <div class="brand-mark">M</div>
+          <div class="brand-text">
+            <span class="brand-name">MAKARA</span>
+            <span class="brand-sub">Creative Learning Platform</span>
+          </div>
+        </a>
+        <h2>Gabung dengan talenta kreatif Makassar dan Sulawesi Selatan.</h2>
+        <p>Buat akun gratis untuk mulai menjelajahi pelatihan, seminar, dan workshop yang relevan dengan minat kreatifmu — khusus untuk ekosistem Makassar.</p>
+        <div class="auth-features">
+          <div class="auth-feature">
+            <div class="auth-feature-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+            <div>Rekomendasi pelatihan personal</div>
+          </div>
+          <div class="auth-feature">
+            <div class="auth-feature-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+            <div>Akses materi & sertifikat digital</div>
+          </div>
+          <div class="auth-feature">
+            <div class="auth-feature-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+            <div>Pendaftaran program satu klik</div>
+          </div>
+        </div>
+      </div>
+      <p class="text-xs" style="opacity: 0.6;">Konsep demonstrasi platform. Bukan layanan resmi Pemkot Makassar atau Kemenekraf.</p>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <h1>Buat Akun Baru</h1>
+        <p class="auth-sub">Pendaftaran gratis. Hanya butuh beberapa detik.</p>
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="name">Nama Lengkap <span class="req">*</span></label>
+            <input class="form-control" type="text" id="name" name="name" required placeholder="Nama lengkap kamu" autocomplete="name">
+            <div class="form-error">Nama wajib diisi.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email <span class="req">*</span></label>
+            <input class="form-control" type="email" id="email" name="email" required placeholder="kamu@contoh.com" autocomplete="email">
+            <div class="form-error">Email tidak valid atau sudah terdaftar.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="password">Kata Sandi <span class="req">*</span></label>
+            <input class="form-control" type="password" id="password" name="password" required placeholder="Minimal 6 karakter" autocomplete="new-password">
+            <div class="form-error">Kata sandi minimal 6 karakter.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="confirm">Konfirmasi Kata Sandi <span class="req">*</span></label>
+            <input class="form-control" type="password" id="confirm" name="confirm" required placeholder="Ulangi kata sandi" autocomplete="new-password">
+            <div class="form-error">Konfirmasi sandi tidak cocok.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Minat Ekonomi Kreatif (opsional)</label>
+            <div id="interests-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;max-height:140px;overflow:auto;padding:8px;border:1px solid var(--border-soft);border-radius:var(--r-md);"></div>
+            <div class="form-hint">Membantu sistem rekomendasi menampilkan pelatihan yang relevan.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="level">Level Skill Saat Ini (opsional)</label>
+            <select class="form-control" id="level" name="currentLevel">
+              <option value="Pemula">Pemula</option>
+              <option value="Menengah">Menengah</option>
+              <option value="Lanjutan">Lanjutan</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg">
+            <span class="btn-label">Daftar Sekarang</span>
+          </button>
+        </form>
+
+        <p class="text-center text-sm text-muted mt-5">Sudah punya akun? <a href="login.html" style="color: var(--accent-terracotta); font-weight: 600;">Masuk di sini</a></p>
+        <p class="text-center mt-3"><a href="index.html" class="text-sm text-muted">&larr; Kembali ke beranda</a></p>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-container" aria-live="polite"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      MAKARA_STORE.initialize();
+      // Populate interests grid
+      const grid = document.getElementById('interests-grid');
+      if (grid) {
+        grid.innerHTML = MAKARA_STORE.CATEGORIES.map(c =>
+          `<label style="display:flex;gap:6px;align-items:center;font-size:var(--fs-xs);padding:4px;cursor:pointer;">
+            <input type="checkbox" name="interests" value="${c.id}">
+            <span>${MAKARA_UTILS.escape(c.name)}</span>
+          </label>`).join('');
+      }
+      if (MAKARA_AUTH.isLoggedIn()) {
+        window.location.href = 'dashboard.html';
+        return;
+      }
+      const form = document.getElementById('register-form');
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const password = form.password.value;
+        const confirm = form.confirm.value;
+        const interests = Array.from(form.querySelectorAll('input[name="interests"]:checked')).map(i => i.value);
+        const currentLevel = form.currentLevel.value;
+
+        let valid = true;
+        if (!name) { form.name.parentElement.classList.add('has-error'); valid = false; }
+        else form.name.parentElement.classList.remove('has-error');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || MAKARA_STORE.findUserByEmail(email)) {
+          form.email.parentElement.classList.add('has-error'); valid = false;
+        } else form.email.parentElement.classList.remove('has-error');
+        if (password.length < 6) { form.password.parentElement.classList.add('has-error'); valid = false; }
+        else form.password.parentElement.classList.remove('has-error');
+        if (confirm !== password) { form.confirm.parentElement.classList.add('has-error'); valid = false; }
+        else form.confirm.parentElement.classList.remove('has-error');
+        if (!valid) return;
+
+        const btn = form.querySelector('button[type=submit]');
+        const label = btn.querySelector('.btn-label');
+        label.innerHTML = '<span class="loading"></span> Mendaftarkan...';
+        btn.disabled = true;
+
+        setTimeout(() => {
+          const res = MAKARA_AUTH.register({ name, email, password, confirm, interests, currentLevel });
+          if (!res.ok) {
+            MAKARA_UTILS.toast(res.error, 'error');
+            label.textContent = 'Daftar Sekarang';
+            btn.disabled = false;
+            return;
+          }
+          MAKARA_UTILS.toast('Akun berhasil dibuat! Lengkapi profilmu untuk mulai.', 'success');
+          setTimeout(() => window.location.href = 'onboarding.html', 1000);
+        }, 600);
+      });
+    });
+  </script>
+</body>
+</html>

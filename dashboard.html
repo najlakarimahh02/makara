@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard pengguna MAKARA — rekomendasi pelatihan, program aktif, jadwal, dan sertifikat.">
+  <title>Dashboard — MAKARA Makassar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+</head>
+<body data-page="dashboard" data-dash-page="overview">
+  <div class="demo-notice">
+    <strong>Konsep Demonstrasi.</strong> Autentikasi berbasis localStorage. Tidak aman untuk produksi. Platform ini bukan layanan resmi Pemkot Makassar.
+  </div>
+
+  <div class="dash-layout sidebar-closed" style="display:none;" data-dash-layout>
+    <aside class="dash-sidebar" data-dash-sidebar></aside>
+    <div class="dash-main">
+      <div class="dash-topbar" data-dash-topbar></div>
+      <div class="dash-content" data-dash-overview></div>
+    </div>
+  </div>
+
+  <div class="sidebar-backdrop"></div>
+  <div class="toast-container" aria-live="polite"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/training.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!MAKARA_AUTH.requireAuth('login.html')) return;
+      // Show layout
+      const layout = document.querySelector('[data-dash-layout]');
+      if (layout) { layout.style.display = ''; }
+      MAKARA_DASH.boot('overview');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detail program pelatihan MAKARA.">
+  <title>Detail Program — MAKARA Makassar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+</head>
+<body data-page="training-detail">
+  <div class="demo-notice">
+    <strong>Konsep Demonstrasi.</strong> Platform ini bukan layanan resmi Pemkot Makassar atau Kemenekraf. Seluruh data bersifat ilustratif.
+  </div>
+
+  <header class="site-header" data-site-header></header>
+
+  <div data-training-detail></div>
+
+  <footer class="site-footer" data-site-footer></footer>
+  <div class="toast-container" aria-live="polite"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/training.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      MAKARA_UTILS.boot('training');
+      MAKARA_TRAINING.renderDetail();
+    });
+  </script>
+</body>
+</html>

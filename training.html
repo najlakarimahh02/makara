@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Katalog program pelatihan MAKARA Makassar — pelatihan, seminar, workshop, bootcamp, dan mentoring ekonomi kreatif Sulawesi Selatan.">
+  <title>Program Pelatihan — MAKARA Makassar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+</head>
+<body data-page="training">
+  <div class="demo-notice">
+    <strong>Konsep Demonstrasi.</strong> Platform ini bukan layanan resmi Pemkot Makassar atau Kemenekraf. Seluruh data bersifat ilustratif.
+  </div>
+
+  <header class="site-header" data-site-header></header>
+
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Beranda</a>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        <span>Program Pelatihan</span>
+      </nav>
+      <h1 class="page-title">Katalog Program Pelatihan</h1>
+      <p class="page-sub">Temukan pelatihan, seminar, workshop, bootcamp, dan mentoring yang sesuai dengan minat kreatifmu.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: var(--sp-5);">
+    <div class="container">
+      <div class="training-toolbar">
+        <div class="search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+          <input type="search" placeholder="Cari program, pembicara, atau tag..." data-search aria-label="Cari program">
+        </div>
+        <select class="filter-select" data-filter-cat aria-label="Filter kategori">
+          <option value="all">Semua Kategori</option>
+        </select>
+        <select class="filter-select" data-filter-type aria-label="Filter tipe">
+          <option value="all">Semua Tipe</option>
+          <option value="bootcamp">Bootcamp</option>
+          <option value="workshop">Workshop</option>
+          <option value="webinar">Webinar</option>
+          <option value="seminar">Seminar</option>
+          <option value="mentoring">Mentoring</option>
+          <option value="certification">Sertifikasi</option>
+          <option value="incubation">Inkubasi</option>
+        </select>
+        <select class="filter-select" data-filter-method aria-label="Filter metode">
+          <option value="all">Semua Metode</option>
+          <option value="online">Online</option>
+          <option value="offline">Offline</option>
+        </select>
+        <select class="filter-select" data-filter-status aria-label="Filter status">
+          <option value="all">Semua Status</option>
+          <option value="open">Pendaftaran Dibuka</option>
+          <option value="closed">Pendaftaran Ditutup</option>
+        </select>
+        <button class="btn btn-ghost btn-sm" data-filter-reset>Reset</button>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--sp-4);">
+        <span class="text-sm text-muted" data-result-count>0 program ditemukan</span>
+      </div>
+
+      <div class="training-grid" data-training-catalog></div>
+    </div>
+  </section>
+
+  <footer class="site-footer" data-site-footer></footer>
+  <div class="toast-container" aria-live="polite"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/training.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      MAKARA_UTILS.boot('training');
+      // Populate category filter
+      const catSelect = document.querySelector('[data-filter-cat]');
+      MAKARA_STORE.CATEGORIES.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.id; opt.textContent = c.name;
+        catSelect.appendChild(opt);
+      });
+      // Pre-fill from URL
+      const q = MAKARA_UTILS.param('q');
+      if (q) document.querySelector('[data-search]').value = q;
+      MAKARA_TRAINING.bootCatalog();
+    });
+  </script>
+</body>
+</html>

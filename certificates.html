@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sertifikat digital kamu di MAKARA. Sertifikat demonstrasi dengan QR verifikasi.">
+  <title>Sertifikat — MAKARA Makassar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+</head>
+<body data-page="dashboard" data-dash-page="certs">
+  <div class="demo-notice">
+    <strong>Konsep Demonstrasi.</strong> Sertifikat di sini bukan dokumen resmi yang diterbitkan Pemkot Makassar atau Kemenekraf.
+  </div>
+
+  <div class="dash-layout sidebar-closed" style="display:none;" data-dash-layout>
+    <aside class="dash-sidebar" data-dash-sidebar></aside>
+    <div class="dash-main">
+      <div class="dash-topbar" data-dash-topbar></div>
+      <div class="dash-content">
+        <div class="profile-header" style="background: linear-gradient(135deg, var(--text-dark), #1F2D52); color: white; border: none; position: relative; overflow: hidden;">
+          <div style="position: absolute; width: 200px; height: 200px; border-radius: 50%; background: var(--accent-terracotta); opacity: 0.2; filter: blur(60px); top: -60px; right: -40px;"></div>
+          <div style="position: relative; z-index: 1;">
+            <div class="profile-avatar-lg" style="background: var(--accent-terracotta);"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+          </div>
+          <div style="position: relative; z-index: 1;">
+            <h1 class="profile-name" style="color: white;">Sertifikat Digital</h1>
+            <p class="profile-role" style="color: rgba(255,255,255,0.7);">Seluruh sertifikat yang telah kamu peroleh dari program MAKARA.</p>
+          </div>
+        </div>
+        <div data-certificates style="display:grid;gap:16px;margin-top:24px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-backdrop"></div>
+  <div class="toast-container" aria-live="polite"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!MAKARA_AUTH.requireAuth('login.html')) return;
+      const layout = document.querySelector('[data-dash-layout]');
+      if (layout) layout.style.display = '';
+      MAKARA_DASH.boot('certs');
+    });
+  </script>
+</body>
+</html>

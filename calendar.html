@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kalender pembelajaran MAKARA — semua jadwal sesi pelatihan, acara, dan mentoring dalam satu tampilan.">
+  <title>Kalender Pembelajaran — MAKARA Makassar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+</head>
+<body data-page="dashboard" data-dash-page="calendar">
+  <div class="demo-notice">
+    <strong>Konsep Demonstrasi.</strong> Tautan meeting demo. Bukan integrasi resmi. Platform ini bukan layanan resmi Pemkot Makassar.
+  </div>
+
+  <div class="dash-layout sidebar-closed" style="display:none;" data-dash-layout>
+    <aside class="dash-sidebar" data-dash-sidebar></aside>
+    <div class="dash-main">
+      <div class="dash-topbar" data-dash-topbar></div>
+      <div class="dash-content">
+        <nav class="breadcrumb mb-3" aria-label="Breadcrumb">
+          <a href="dashboard.html">Dashboard</a>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          <span>Kalender Pembelajaran</span>
+        </nav>
+        <div data-calendar></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-backdrop"></div>
+  <div class="toast-container" aria-live="polite"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/calendar.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!MAKARA_AUTH.requireAuth('login.html')) return;
+      const layout = document.querySelector('[data-dash-layout]');
+      if (layout) layout.style.display = '';
+      MAKARA_DASH.boot('calendar');
+      MAKARA_CALENDAR.boot();
+    });
+  </script>
+</body>
+</html>
